@@ -1,77 +1,498 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!--stylesheet-->
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!--bootstrap-->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <title>Arturo Parada | Data Analyst | Information Systems Engineer</title>
 
-    <!--fontawesome-->
-    <script src="https://kit.fontawesome.com/c790535b3f.js" crossorigin="anonymous"></script>
+  <meta
+    name="description"
+    content="Arturo Parada — Data Analyst and Information Systems Engineer focused on production data, process automation, and manufacturing information systems."
+  >
+  <meta name="theme-color" content="#f6f8fc">
 
-    <!--Fonts-->
-    <link href="https://fonts.googleapis.com/css2?family=Abel&family=Dosis:wght@200&family=Handlee&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@200&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arturo Parada | Data Analyst | Information Systems Engineer">
+  <meta
+    property="og:description"
+    content="Data analysis, automation, and manufacturing information systems. Explore my professional profile and projects."
+  >
 
-    <!--Meta Data-->
-    <title>Arturo Parada</title>
-    <meta name="title" content="Arturo Parada">
-    <meta name="description" content="SOFTWARE ENGINEER">
+  <link rel="icon" href="images/devops.png">
+  <link rel="apple-touch-icon" href="images/devops.png">
 
-    <!-- Favicons -->
-    <link href="images/devops.png" rel="icon">
-    <link href="images/devops.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f6f8fc;
+      --surface: #ffffff;
+      --text: #17243b;
+      --muted: #53647b;
+      --accent: #2454d7;
+      --accent-hover: #1c41aa;
+      --border: #dce3ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    ::selection {
+      background: #dbe6ff;
+      color: #142e76;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 10;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      background: var(--text);
+      color: white;
+      transform: translateY(-180%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 3rem));
+      min-height: 100vh;
+      min-height: 100svh;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-block: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.08em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .location {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: right;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      align-content: center;
+      padding-block: clamp(3rem, 7vw, 6rem);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 1.25rem 0 1.5rem;
+      font-size: clamp(3.75rem, 8vw, 6.75rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    .name-dot {
+      color: var(--accent);
+    }
+
+    .role {
+      max-width: 32rem;
+      margin: 0;
+      font-size: clamp(1.125rem, 2vw, 1.375rem);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .intro {
+      max-width: 33rem;
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.8rem 1.3rem;
+      border: 1px solid transparent;
+      border-radius: 0.75rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 8px 20px rgb(36 84 215 / 14%);
+    }
+
+    .button-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .button-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .button-secondary:hover {
+      background: #edf2fc;
+      border-color: #aebfe7;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 0.75rem;
+      color: var(--accent);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    .github-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .toolkit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toolkit li {
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .focus {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      background: var(--surface);
+      box-shadow: 0 24px 70px -45px rgb(23 36 59 / 35%);
+    }
+
+    .focus h2 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .focus-list {
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .focus-list li {
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .focus-list li:last-child {
+      padding-bottom: 0;
+    }
+
+    .focus-list h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .focus-list p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.75;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      h1 {
+        font-size: clamp(3.75rem, 12vw, 6rem);
+      }
+
+      .intro {
+        max-width: 38rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        width: calc(100% - 2rem);
+      }
+
+      .header {
+        padding-block: 1rem;
+      }
+
+      .actions .button {
+        flex: 1 1 10rem;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
-<body class="bg">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="space"></div>
-    <!-- Profile picture-->
-    <img src="images/apk.jpg" alt="profile picture" class="profile-picture">
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="./" aria-label="Arturo Parada — Home">
+        <!-- AP<span>.</span> -->
+      </a>
 
-    <!-- Profile name-->
-    <div class="profile-name"><b>ARTURO PARADA</b></div>
+      <p class="location">Hermosillo, Mexico</p>
+    </header>
 
-    <!-- Profile about-->
-    <div class="profile-about"><b>SOFTWARE ENGINEER</b></div>
+    <main id="main" tabindex="-1">
+      <div class="hero">
+        <section aria-labelledby="profile-name">
+          <p class="eyebrow">Data &amp; information systems</p>
 
-    <!-- Links-->
+          <h1 id="profile-name">
+            Arturo<br>
+            Parada<span class="name-dot"></span>
+          </h1>
 
-    <a href="https://github.com/arturostop" target="_blank" class="links , hover">
-    <i class="fa-brands fa-github"></i></a>
+          <p class="role">
+            Data Analyst |<wbr> Information Systems Engineer
+          </p>
 
-    <a href="https://www.linkedin.com/in/arturoparadak/" target="_blank" class="links , hover">
-    <i class="fa-brands fa-linkedin"></i></a>
+          <p class="intro">
+            I work with production data, process automation, and
+            manufacturing systems to make information clearer
+            and daily operations more efficient.
+          </p>
 
-    <a href="docs/resume.pdf" target="_blank" class="links , hover">
-    <i class="fa-solid fa-user"></i></a>
+          <nav class="actions" aria-label="Professional profile">
+            <a
+              class="button button-primary"
+              href="docs/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Updated Resume · PDF
+            </a>
 
-    <!-- <a href="./blog/test.html" target="_blank" class="links , hover">
-        <i class="fa-solid fa-folder-open"></i></a> -->
+            <a
+              class="button button-secondary"
+              href="https://www.linkedin.com/in/arturoparadak/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Connect on LinkedIn
+            </a>
+          </nav>
 
-     <a href="https://www.strava.com/athletes/105902989" target="_blank" class="links , hover">
-     <i class="fa-brands fa-strava"></i></a>
+          <a
+            class="github-link"
+            href="https://github.com/arturostop"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
 
-    <div class="space"></div>
-   
-    <!-- Footer-->
-    <footer>
-	    <div class="bottom-text">
-	    <ul class="copyright">
-		    <a href="https://www.github.com/arturostop/" class="link-hide">
-			<i class="fa-brands fa-square-github"></i> | </a>
-		    <a href="./" class="link-hide"> Arturo Eduardo Parada Krimpe</a>
-	    </ul>
-	    </div>
-     
+          <ul class="toolkit" aria-label="Tools and systems">
+            <li>SQL Server</li>
+            <li>Python</li>
+            <li>Power BI</li>
+            <li>MES</li>
+          </ul>
+        </section>
+
+        <section class="focus" aria-labelledby="focus-title">
+          <h2 id="focus-title">Areas of focus</h2>
+
+          <ul class="focus-list">
+            <li>
+              <h3>Data analysis &amp; reporting</h3>
+              <p>
+                SQL queries, production dashboards, and performance
+                indicators that help teams understand their operations.
+              </p>
+            </li>
+
+            <li>
+              <h3>Process automation</h3>
+              <p>
+                Python tools that reduce repetitive work
+                and support everyday manufacturing workflows.
+              </p>
+            </li>
+
+            <li>
+              <h3>Manufacturing systems</h3>
+              <p>
+                MES workflows, product traceability, and the connection
+                between shop-floor processes and information systems.
+              </p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        © <a href="./">Arturo Eduardo Parada Krimpe</a>
+      </p>
+
+      <nav class="footer-links" aria-label="Additional links">
+        <a
+          href="https://www.github.com/arturostop/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://www.strava.com/athletes/105902989"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Outside work · Strava
+        </a>
+      </nav>
     </footer>
-    
+  </div>
 </body>
-
 </html>
